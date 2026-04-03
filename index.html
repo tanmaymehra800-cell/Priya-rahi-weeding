@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Priya & Rahi - Wedding Invitation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #f5f0e6;
+            overflow-x: hidden;
+        }
+
+        .title {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8b6f47;
+        }
+
+        .title h1 {
+            font-size: 48px;
+            margin: 0;
+        }
+
+        .title h2 {
+            font-size: 28px;
+            margin: 10px 0;
+            color: #a88b5a;
+        }
+
+        .card {
+            width: 70%;
+            background: white;
+            margin: auto;
+            padding: 40px;
+            border-radius: 20px;
+            border: 4px solid #d4b276;
+            box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .details p {
+            font-size: 22px;
+            color: #6b5432;
+            margin: 10px 0;
+        }
+
+        /* Countdown */
+        #countdown {
+            font-size: 30px;
+            margin-top: 20px;
+            color: #8b6f47;
+            font-weight: bold;
+        }
+
+        /* Falling Flowers */
+        .petal {
+            position: fixed;
+            top: -10px;
+            width: 20px;
+            height: 20px;
+            background-image: url('https://i.imgur.com/YT8g6hL.png');
+            background-size: cover;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Royal Title -->
+    <div class="title">
+        <h1>💛 Priya & Rahi 💛</h1>
+        <h2>The Royal Wedding</h2>
+    </div>
+
+    <!-- Invitation Card -->
+    <div class="card">
+        <h2 style="color:#8b6f47;">You Are Cordially Invited</h2>
+
+        <div class="details">
+            <p>💍 <b>Date:</b> 26 April 2026</p>
+            <p>🏰 <b>Venue:</b> Aggarwal Bhawan</p>
+            <p>✨ Join us for a royal celebration filled with blessings & joy!</p>
+        </div>
+
+        <div id="countdown"></div>
+    </div>
+
+    <!-- Background Music -->
+    <audio autoplay loop>
+        <source src="https://files.catbox.moe/sq3j4t.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Falling Petals
+        for (let i = 0; i < 15; i++) {
+            let petal = document.createElement("div");
+            petal.className = "petal";
+            petal.style.left = Math.random() * 100 + "vw";
+            petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+            petal.style.opacity = Math.random();
+            document.body.appendChild(petal);
+        }
+
+        // Countdown Script
+        const weddingDate = new Date("2026-04-26T00:00:00").getTime();
+
+        setInterval(function() {
+            let now = new Date().getTime();
+            let diff = weddingDate - now;
+
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            let minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+            let seconds = Math.floor((diff % (1000*60)) / 1000);
+
+            document.getElementById("countdown").innerHTML =
+                `⏳ Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+        }, 1000);
+    </script>
+
+</body>
+</html>
